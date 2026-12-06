@@ -1,3 +1,4 @@
+"""Persistencia dos dados em um arquivo JSON."""
 import json
 from datetime import datetime
 
@@ -22,6 +23,7 @@ def _texto_para_data(t):
 
 
 def salvar():
+    """Grava livros, usuarios e emprestimos no arquivo JSON (ARQUIVO)."""
     dados = {
         "livros": livros.LIVROS,
         "usuarios": usuarios.USUARIOS,
@@ -38,6 +40,10 @@ def salvar():
 
 
 def carregar():
+    """Le o arquivo JSON e repoe os dados nas listas globais dos modulos.
+
+    Se o arquivo ainda nao existe, nao faz nada.
+    """
     try:
         with open(ARQUIVO) as f:
             dados = json.load(f)

@@ -53,10 +53,11 @@ def _emprestimo_detalhado(e):
 
 
 def _resumo():
-    exemplares = sum(l["copias"] for l in livros.LIVROS)
-    disponiveis = sum(l["disponiveis"] for l in livros.LIVROS)
-    ativos = sum(1 for e in emprestimos.EMPRESTIMOS if e["devolvido_em"] is None)
-    encerrados = len(emprestimos.EMPRESTIMOS) - ativos
+    """Monta o dicionario devolvido por GET /api/resumo."""
+    exemplares = relatorios.total_exemplares()
+    disponiveis = relatorios.exemplares_disponiveis()
+    ativos = relatorios.emprestimos_ativos()
+    encerrados = relatorios.emprestimos_encerrados()
 
     try:
         ocupacao = relatorios.taxa_ocupacao()
