@@ -1,3 +1,4 @@
+"""Relatorios e indicadores do acervo e dos emprestimos."""
 import os, sys
 from datetime import datetime
 
@@ -5,7 +6,31 @@ import livros
 import emprestimos
 
 
+def total_exemplares():
+    """Soma o numero de copias de todos os livros do acervo."""
+    return sum(l["copias"] for l in livros.LIVROS)
+
+
+def exemplares_disponiveis():
+    """Soma as copias que estao disponiveis para emprestimo."""
+    return sum(l["disponiveis"] for l in livros.LIVROS)
+
+
+def emprestimos_ativos():
+    """Conta os emprestimos que ainda nao foram devolvidos."""
+    return sum(1 for e in emprestimos.EMPRESTIMOS if e["devolvido_em"] is None)
+
+
+def emprestimos_encerrados():
+    """Conta os emprestimos ja devolvidos."""
+    return len(emprestimos.EMPRESTIMOS) - emprestimos_ativos()
+
+
 def livros_atrasados(hoje=None):
+    """Lista os emprestimos nao devolvidos cujo prazo ja venceu.
+
+    ``hoje`` (date) e opcional; por padrao usa a data atual (UTC).
+    """
     if hoje is None:
         hoje = datetime.utcnow().date()
     lista = []
@@ -16,6 +41,7 @@ def livros_atrasados(hoje=None):
 
 
 def livros_mais_emprestados(top=3):
+    """Devolve ate ``top`` pares (titulo, quantidade de emprestimos)."""
     contagem = {}
     for e in emprestimos.EMPRESTIMOS:
         contagem[e["livro_id"]] = contagem.get(e["livro_id"], 0) + 1
@@ -28,11 +54,9 @@ def livros_mais_emprestados(top=3):
 
 
 def taxa_ocupacao():
-    total = 0
-    disp = 0
-    for l in livros.LIVROS:
-        total = total + l["copias"]
-        disp = disp + l["disponiveis"]
+    """Percentual do acervo que esta emprestado (0.0 se nao ha livros)."""
+    total = total_exemplares()
+    disp = exemplares_disponiveis()
 
     if total == 0:
         return 0.0
@@ -41,30 +65,18 @@ def taxa_ocupacao():
 
 
 def imprimir_resumo():
+    """Imprime no terminal o resumo geral da biblioteca."""
     print("===== RESUMO DA BIBLIOTECA =====")
-    t = 0
-    for l in livros.LIVROS:
-        t = t + l["copias"]
-    print("Total de exemplares:", t)
-    d = 0
-    for l in livros.LIVROS:
-        d = d + l["disponiveis"]
-    print("Disponiveis:", d)
-    a = 0
-    for e in emprestimos.EMPRESTIMOS:
-        if e["devolvido_em"] is None:
-            a = a + 1
-    print("Emprestimos ativos:", a)
-    r = 0
-    for e in emprestimos.EMPRESTIMOS:
-        if e["devolvido_em"] is not None:
-            r = r + 1
-    print("Emprestimos encerrados:", r)
-    atr = livros_atrasados()
-    print("Atrasados:", len(atr))
-    for e in atr:
+    print("Total de exemplares:", total_exemplares())
+    print("Disponiveis:", exemplares_disponiveis())
+    print("Emprestimos ativos:", emprestimos_ativos())
+    print("Emprestimos encerrados:", emprestimos_encerrados())
+    atrasados = livros_atrasados()
+    print("Atrasados:", len(atrasados))
+    for e in atrasados:
         l = livros.buscar_por_id(e["livro_id"])
-        print("  -", l["titulo"], "(previsto para", e["data_prevista"].strftime("%d/%m/%Y") + ")")
+        print("  -", l["titulo"], "(previsto para",
+              e["data_prevista"].strftime("%d/%m/%Y") + ")")
     print("Mais emprestados:")
     for titulo, qtd in livros_mais_emprestados():
         print("  -", titulo, qtd)
