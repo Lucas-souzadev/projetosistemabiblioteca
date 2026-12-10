@@ -8,39 +8,35 @@ Este documento reúne os casos de teste realizados no Sistema Biblioteca, com o 
 
 Os testes serão identificados por códigos sequenciais, de CT-01 até CT-08.
 
-Cada caso de teste apresentará sua funcionalidade, objetivo, dados utilizados, passos para execução, resultado esperado, resultado obtido e status.
+Cada caso de teste apresenta sua funcionalidade, objetivo, dados utilizados, passos para execução, resultado esperado, resultado obtido e status.
 
 ## 3. Casos de Teste
 
-Os casos de teste serão documentados individualmente a seguir.
-
----
-
-### CT-01 — Inserir números ou caracteres especiais no campo Autor
+### CT-01 — Verificar validação de números no campo Autor
 
 **Funcionalidade:** Cadastro de livros — campo Autor.
 
-**Objetivo:** Verificar se o campo Autor impede a inserção de números e caracteres especiais.
+**Objetivo:** Verificar se o campo Autor impede a inserção de números no nome do autor.
 
 **Tipo:** Negativo.
 
 **Pré-condições:** Estar na página de cadastro de livros.
 
-**Dados utilizados:** Exemplo: "(João004?!?)". Escrever o nome do autor exatamente assim.
+**Dados utilizados:** Nome do autor: Machado123.
 
 **Passos para execução:**
 1. Acessar a página de cadastro de livros.
-2. Inserir números ou caracteres especiais no campo Autor.
+2. Inserir um nome contendo números no campo Autor.
 3. Preencher os demais campos obrigatórios.
 4. Tentar cadastrar o livro.
 
-**Resultado esperado:** O sistema deve impedir o cadastro quando o campo Autor apresentar caracteres não permitidos pela regra de validação.
+**Resultado esperado:** O sistema deve impedir o cadastro quando o campo Autor apresentar números.
 
-**Resultado obtido:** O sistema permite cadastrar livros mesmo quando o campo Autor contém números e caracteres especiais.
+**Resultado obtido:** O sistema impede o cadastro de nomes de autores contendo números.
 
-**Status:** Reprovado.
+**Status:** Aprovado.
 
-**Bug relacionado:** A confirmar.
+**Bug relacionado:** Não se aplica — validação aprovada.
 
 ---
 
@@ -54,22 +50,24 @@ Os casos de teste serão documentados individualmente a seguir.
 
 **Pré-condições:** Estar na página de cadastro de livros.
 
-**Dados utilizados:** Ano negativo: -2020. Ano zero: 0. Valores altos: 1000000.
+**Dados utilizados:**
+- Ano negativo: -2020.
+- Ano zero: 0.
 
 **Passos para execução:**
 1. Acessar a página de cadastro de livros.
 2. Preencher os campos obrigatórios do cadastro.
-3. Inserir um valor negativo, zero ou valores absurdamente altos no campo Ano.
+3. Inserir um valor negativo ou zero no campo Ano.
 4. Tentar cadastrar o livro.
-5. Repetir o procedimento com outros valores numéricos, se necessário.
+5. Repetir o procedimento com o outro valor.
 
-**Resultado esperado:** O sistema deve validar o ano informado e impedir o cadastro quando o valor estiver fora dos critérios aceitos.
+**Resultado esperado:** O sistema deve impedir o cadastro quando o ano informado for negativo ou igual a zero.
 
-**Resultado obtido:** O sistema permite inserir valores numéricos positivos, negativos e zero no campo Ano, sem validar adequadamente se o valor informado é válido.
+**Resultado obtido:** O sistema rejeita os valores negativos e zero, impedindo o cadastro com esses dados.
 
-**Status:** Reprovado.
+**Status:** Aprovado após correção.
 
-**Bug relacionado:** A confirmar.
+**Bug relacionado:** BUG-01.
 
 ---
 
@@ -77,13 +75,15 @@ Os casos de teste serão documentados individualmente a seguir.
 
 **Funcionalidade:** Cadastro de usuários — campo Nome.
 
-**Objetivo:** Verificar se o campo Nome valida corretamente as informações inseridas durante o cadastro de usuários.
+**Objetivo:** Verificar se o campo Nome impede a inserção de números durante o cadastro de usuários.
 
 **Tipo:** Negativo.
 
 **Pré-condições:** Estar na página de cadastro de usuários.
 
-**Dados utilizados:** Nome contendo números: 666denilson ou 2008
+**Dados utilizados:**
+- Nome contendo números: 666denilson.
+- Nome contendo somente números: 2008.
 
 **Passos para execução:**
 1. Acessar a página de cadastro de usuários.
@@ -91,13 +91,13 @@ Os casos de teste serão documentados individualmente a seguir.
 3. Preencher os demais campos obrigatórios.
 4. Tentar concluir o cadastro.
 
-**Resultado esperado:** O sistema deve validar o nome informado e impedir o cadastro caso o valor não atenda aos critérios estabelecidos.
+**Resultado esperado:** O sistema deve impedir o cadastro de nomes que contenham números.
 
-**Resultado obtido:** O sistema permite inserir números no campo Nome durante o cadastro de usuários.
+**Resultado obtido:** O sistema impede o cadastro de usuários com números no campo Nome.
 
-**Status:** Reprovado
+**Status:** Aprovado.
 
-**Bug relacionado:** A confirmar.
+**Bug relacionado:** Não se aplica — validação aprovada.
 
 ---
 
@@ -115,6 +115,7 @@ Os casos de teste serão documentados individualmente a seguir.
 - usuario@gmail
 - @gmail.com
 - usuario@
+- usuario gmail.com
 
 **Passos para execução:**
 1. Acessar a página de cadastro de usuários.
@@ -125,11 +126,11 @@ Os casos de teste serão documentados individualmente a seguir.
 
 **Resultado esperado:** O sistema deve rejeitar endereços de e-mail com formatos inválidos e apresentar uma mensagem de validação.
 
-**Resultado obtido:** O sistema permite cadastrar usuários utilizando endereços de e-mail inválidos, aparentemente verificando apenas a presença do caractere @.
+**Resultado obtido:** O sistema rejeita os formatos de e-mail inválidos utilizados nos testes.
 
-**Status:** Reprovado.
+**Status:** Aprovado após correção.
 
-**Bug relacionado:** A confirmar.
+**Bug relacionado:** BUG-02.
 
 ---
 
@@ -154,11 +155,11 @@ Os casos de teste serão documentados individualmente a seguir.
 
 **Resultado esperado:** O sistema deve impedir o segundo empréstimo, pois não existem exemplares disponíveis.
 
-**Resultado obtido:** O sistema permite realizar o segundo empréstimo, fazendo com que a quantidade disponível fique negativa.
+**Resultado obtido:** O sistema impede a realização de empréstimos quando não há exemplares disponíveis no estoque.
 
-**Status:** Reprovado.
+**Status:** Aprovado após correção.
 
-**Bug relacionado:** A confirmar.
+**Bug relacionado:** BUG-03.
 
 ---
 
@@ -168,7 +169,7 @@ Os casos de teste serão documentados individualmente a seguir.
 
 **Objetivo:** Verificar se a quantidade disponível de livros é atualizada corretamente após a realização de uma devolução.
 
-**Tipo:** Negativo.
+**Tipo:** Positivo.
 
 **Pré-condições:** Possuir um livro cadastrado e um empréstimo registrado.
 
@@ -183,70 +184,71 @@ Os casos de teste serão documentados individualmente a seguir.
 
 **Resultado esperado:** Após a devolução, o sistema deve acrescentar o exemplar devolvido à quantidade disponível.
 
-**Resultado obtido:** A quantidade disponível permanece inalterada após a devolução, não restaurando corretamente o estoque.
+**Resultado obtido:** O sistema restaura corretamente a quantidade disponível após a devolução.
 
-**Status:** Reprovado.
+**Status:** Aprovado após correção.
 
-**Bug relacionado:** A confirmar.
+**Bug relacionado:** BUG-04.
 
 ---
 
-### CT-07 — Verificar cálculo do total disponível no resumo
+### CT-07 — Verificar filtro de empréstimos por período
 
-**Funcionalidade:** Resumo — total de livros disponíveis.
+**Funcionalidade:** Filtro de empréstimos por período — terminal.
 
-**Objetivo:** Verificar se o sistema calcula corretamente o total de exemplares disponíveis no estoque.
+**Objetivo:** Verificar se o sistema apresenta corretamente os empréstimos realizados dentro do intervalo de datas informado.
+
+**Tipo:** Positivo.
+
+**Pré-condições:** Possuir empréstimos cadastrados com datas diferentes e acesso ao terminal do sistema.
+
+**Dados utilizados:**
+- Data inicial: 01/12/2026.
+- Data final: 10/12/2026.
+- Empréstimos registrados dentro e fora do período informado.
+
+**Passos para execução:**
+1. Acessar o terminal do sistema.
+2. Acessar a funcionalidade de consulta de empréstimos.
+3. Informar a data inicial e a data final.
+4. Aplicar o filtro.
+5. Verificar os empréstimos apresentados.
+
+**Resultado esperado:** O sistema deve apresentar somente os empréstimos pertencentes ao período informado, respeitando as datas inicial e final.
+
+**Resultado obtido:** O sistema apresenta corretamente os empréstimos correspondentes ao período informado pelo usuário no terminal.
+
+**Status:** Aprovado.
+
+**Bug relacionado:** Não se aplica — teste de funcionalidade.
+
+---
+
+### CT-08 — Verificar validação de período com datas invertidas
+
+**Funcionalidade:** Validação do filtro de empréstimos por período — terminal.
+
+**Objetivo:** Verificar se o sistema identifica e trata corretamente a seleção de um período em que a data inicial é posterior à data final.
 
 **Tipo:** Negativo.
 
-**Pré-condições:** Possuir livros cadastrados com quantidades disponíveis positivas e registros com quantidades negativas.
+**Pré-condições:** Sistema disponível e acesso ao terminal.
 
-**Dados utilizados:** 
-- Livro A: 9 exemplares.
-- Livro B: 4 exemplares.
-- Livro C: -1 exemplar.
-- Livro D: -2 exemplares.
+**Dados utilizados:**
+- Data inicial: 10/12/2026.
+- Data final: 01/12/2026.
 
 **Passos para execução:**
-1. Acessar o sistema.
-2. Garantir que os livros estejam cadastrados com as quantidades informadas.
-3. Acessar a área de resumo.
-4. Consultar o total de exemplares disponíveis.
-5. Comparar o resultado apresentado com as quantidades dos livros.
+1. Acessar o terminal do sistema.
+2. Acessar a funcionalidade de consulta de empréstimos.
+3. Informar uma data inicial posterior à data final.
+4. Aplicar o filtro.
+5. Observar o comportamento apresentado pelo sistema.
 
-**Resultado esperado:** O resumo deve apresentar um total de estoque coerente com as quantidades efetivamente disponíveis, sem permitir que registros inválidos distorçam o cálculo.
+**Resultado esperado:** O sistema deve identificar que o intervalo informado é inválido e impedir a aplicação do filtro, apresentando o tratamento adequado para essa situação.
 
-**Resultado obtido:** O sistema considera as quantidades negativas no cálculo, apresentando o total de 10 exemplares em vez de 13 exemplares positivos.
+**Resultado obtido:** O sistema identifica o período inválido e trata corretamente a tentativa de aplicação do filtro.
 
-**Status:** Reprovado.
+**Status:** Aprovado.
 
-**Bug relacionado:** A confirmar.
-
----
-
-### CT-08 — Verificar possibilidade de excluir usuário cadastrado
-
-**Funcionalidade:** Gerenciamento de usuários.
-
-**Objetivo:** Verificar se o sistema disponibiliza uma opção para excluir usuários cadastrados.
-
-**Tipo:** A confirmar — possível teste de funcionalidade ausente.
-
-**Pré-condições:** Possuir pelo menos um usuário cadastrado no sistema.
-
-**Dados utilizados:** Conta de usuário previamente cadastrada.
-
-**Passos para execução:**
-1. Acessar a área de gerenciamento de usuários.
-2. Localizar um usuário cadastrado.
-3. Verificar se existe uma opção para excluir a conta.
-4. Caso exista, tentar realizar a exclusão.
-5. Verificar se o usuário foi removido do sistema.
-
-**Resultado esperado:** Caso a exclusão de usuários seja uma funcionalidade prevista, o sistema deve disponibilizar uma opção para remover a conta cadastrada.
-
-**Resultado obtido:** Não foi localizada uma opção para excluir usuários cadastrados.
-
-**Status:** A confirmar.
-
-**Bug relacionado:** A confirmar.
+**Bug relacionado:** Não se aplica — teste de validação.

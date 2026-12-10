@@ -45,7 +45,7 @@ Os defeitos confirmados serão documentados individualmente a seguir.
 
 **Caso de teste relacionado:** CT-02.
 
-**Status da correção:** Aberto.
+**Status da correção:** Corrigido e validado.
 
 ---
 
@@ -73,7 +73,7 @@ Os defeitos confirmados serão documentados individualmente a seguir.
 
 **Caso de teste relacionado:** CT-04.
 
-**Status da correção:** Aberto.
+**Status da correção:** Corrigido e validado.
 
 ---
 
@@ -101,7 +101,7 @@ Os defeitos confirmados serão documentados individualmente a seguir.
 
 **Caso de teste relacionado:** CT-05.
 
-**Status da correção:** Aberto.
+**Status da correção:** Corrigido e validado.
 
 ---
 
@@ -130,7 +130,7 @@ Os defeitos confirmados serão documentados individualmente a seguir.
 
 **Caso de teste relacionado:** CT-06.
 
-**Status da correção:** Aberto.
+**Status da correção:** Corrigido e validado.
 
 ---
 
